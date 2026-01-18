@@ -1,0 +1,63 @@
+* {
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    background: #111;
+    color: #fff;
+}
+
+.card {
+    width: 190px;
+    height: 254px;
+    border-radius: 20px;
+    background: #07182E;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* rotating border */
+.card::before {
+    content: "";
+    position: absolute;
+    width: 80%;
+    height: 120%;
+    background: linear-gradient(180deg, #08b7ff, #ff30ff);
+    animation: rotate 4s linear infinite;
+}
+
+/* inner card */
+.card::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    background: #07182E;
+    border-radius: 16px;
+    z-index: 1;
+}
+
+.card h2 {
+    position: relative;
+    z-index: 2;
+    font-size: 2em;
+}
+
+/* rotation animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
